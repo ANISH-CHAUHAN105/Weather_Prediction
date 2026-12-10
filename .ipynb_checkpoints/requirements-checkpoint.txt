@@ -1,17 +1,13 @@
-
-from importlib.metadata import version
-
-packages = [
-    "streamlit",
-    "pandas",
-    "numpy",
-    "scikit-learn",
-    "matplotlib",
-    "joblib"
-]
+requirements = """streamlit
+pandas
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+joblib==1.6.0
+matplotlib
+"""
 
 with open("requirements.txt", "w") as f:
-    for package in packages:
-        f.write(f"{package}=={version(package)}\n")
+    f.write(requirements)
 
-print("requirements.txt created!")
+print("requirements.txt updated!")
